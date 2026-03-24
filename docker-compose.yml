@@ -1,0 +1,16 @@
+version: "3.9"
+
+services:
+  backend:
+    build: ./hospital-nacional-backend
+    ports:
+      - "3000:3000"
+    container_name: hospital-backend
+
+  frontend:
+    build: ./hospital-nacional-frontend
+    ports:
+      - "4200:80"
+    container_name: hospital-frontend
+    depends_on:
+      - backend
